@@ -1,0 +1,39 @@
+{
+    "name": "RdO Platform",
+    "short_name": "RdO",
+    "description": "Application web de verification de l'origine d'un produit dans la zone de libre-echange : ZLECAf",
+    "icons": [
+        {
+            "src": "images/512.png",
+            "type": "image/png",
+            "sizes": "512x512"
+        },
+        {
+            "src": "images/192.png",
+            "type": "image/png",
+            "sizes": "192x192"
+        },
+        {
+            "src": "images/144.png",
+            "type": "image/png",
+            "sizes": "144x144"
+        }
+    ],
+    "screenshots": [
+        {
+            "src": "images/desktop.png",
+            "type": "image/png",
+            "sizes": "1366x701",
+            "platform": "desktop",
+            "form_factor": "wide"
+        },
+        {
+            "src": "images/mobile.png",
+            "type": "image/png",
+            "sizes": "640x480",
+            "platform": "mobile"
+        }
+    ],
+    "start_url": "/RdO Platform?source=pwa",
+    "display": "standalone"
+}

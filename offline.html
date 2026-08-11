@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="theme-color" content="#1a516f">
+
+    <link rel="shortcut icon" href="images/ITP.png" type="image/x-icon">
+
+    <style>
+
+        :root{
+            --cl1: white;
+            --cl2: #1a516f;
+            --cl3: #de6b17;
+            --declic: 1s; /*2s*/
+            --equi: 30px;
+        }
+        
+        *{
+            padding: 0;
+            margin: 0;
+            box-sizing: border-box;
+            transition: 0.3s;
+        }
+
+        #loading{
+            font-family: var(--ff1);
+            background: var(--cl1);
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-direction: column;
+            gap: 20px;
+            position: absolute;
+            z-index: 10;
+            transition: 0.5s;
+        }
+
+        #loader{
+            position: relative;
+            transform-style: preserve-3d;
+            transform: 
+                perspective(1000px)
+                rotateX(-20deg)
+                translateY(-1000px);
+            animation: place 1s calc(var(--declic) - 0.9s) forwards, orbite 10s var(--declic) linear infinite;
+            
+        }
+
+        @keyframes place {
+            to{
+                transform: 
+                    perspective(1000px) 
+                    rotateX(-20deg)
+                    translateY(var(--equi));
+            }
+        }
+
+        @keyframes orbite{
+            to{
+                transform: 
+                    perspective(1000px) 
+                    rotateX(-20deg)
+                    translateY(var(--equi))
+                    rotateY(-360deg);
+            }
+        }
+
+        #loader span{
+            font-weight: bold;
+            font-size: 60px;
+            position: absolute;
+            inset: 0 0 0 0;
+            width: auto;
+            height: auto;
+            text-align: center;
+            
+            transform: 
+                rotateY(calc((var(--pos) - 1) * 360deg / 13))
+                translateZ(150px);
+
+            color: #1a516f;
+        }
+
+        #alert-offline{
+            font-family: sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            transform: scale(0);
+            animation: splite 1s ease-out forwards;
+
+            >div{
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                gap: 20px;
+
+                p{
+                    font-size: 20px;
+                    display: flex;
+                    flex-direction: column;
+                    align-items: flex-start;
+                    justify-content: center;
+                    gap: 10px;
+                }
+
+                img{
+                    width: 60px;
+                }
+            }
+
+            >button{
+                padding: 10px 20px;
+                border-radius: 10px;
+                color: white;
+                font-size: 14px;
+                border: none;
+                outline: none;
+                box-shadow: 0 0 5px black;
+                cursor: pointer;
+
+                background: linear-gradient(100deg, #de6b17 8%, rgba(255, 255, 255, 1), #de6b17 28%);
+                background-size: 200% 100%;
+                background-position: -5px;
+                animation: moveBg 1s infinite linear;
+
+                &:active{
+                    box-shadow: 0 0 5px black inset;
+                    transform: scale(0.9);
+                }
+            }
+        }
+
+        @keyframes splite {
+            to{
+                transform: scale(1);
+            }
+        }
+
+        @keyframes moveBg{
+            to{
+                background-position: -200%;
+            }
+        }
+
+
+        /* model 1 : le logo se devoile du haut vers le bas */
+        #logo{
+            width: 300px;
+            z-index: -1;
+            overflow: hidden;
+
+            >img{
+                transform: translateY(200%);
+                animation: reveal var(--declic) forwards ease-out;
+            }
+        }
+
+        @keyframes reveal {
+            to{
+                transform: translateY(0);
+            }
+        }
+
+
+        /* model 2 : le logo se dessine */
+        svg .st{
+            stroke-width: 6px;
+            stroke: black;
+            stroke-dasharray: 2500;
+            stroke-dashoffset: 2500;
+            animation: drawing var(--declic) linear forwards alternate;
+        }
+
+        @keyframes drawing {
+            from{
+                fill: transparent;
+            }
+            90%{
+                fill: transparent;
+                stroke-dashoffset: 0;
+                stroke: black;
+            }to{
+                stroke-dashoffset: 0;
+                stroke: transparent;
+            }
+        }
+
+    </style>
+
+    <title>hors ligne</title>
+</head>
+<body>
+    
+    <div id="loading">
+
+        <div id="loader">
+            <span style="--pos: 1; --s: 0s;">R</span>
+            <span style="--pos: 2; --s: 0.5s;">d</span>
+            <span style="--pos: 3; --s: 1s;">O</span>
+            <span style="--pos: 4;"></span>
+            <span style="--pos: 5;">P</span>
+            <span style="--pos: 6;">l</span>
+            <span style="--pos: 7;">a</span>
+            <span style="--pos: 8;">t</span>
+            <span style="--pos: 9;">f</span>
+            <span style="--pos: 10;">o</span>
+            <span style="--pos: 11;">r</span>
+            <span style="--pos: 12;">m</span>
+        </div>
+
+        <div id="logo">
+            <img src="images/ITP-offline.svg">
+        </div>
+
+        <div id="alert-offline">
+            <div>
+                <img src="images/offline.png">
+                <p>
+                    <span>
+                        Oups! Vous êtes actuellement hors connexion
+                    </span>
+                    <span>
+                        Veuilez rétablir votre connexion Internet et réessayez
+                    </span>
+                </p>
+            </div>
+            <button onclick="location.reload()">Réessayer</button>
+        </div>
+
+    </div>
+
+</body>
+</html>

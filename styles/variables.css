@@ -1,0 +1,66 @@
+:root{
+    --ff1: sans-serif;
+    --ff2: serif;
+
+    --cl1: #ffffff;
+    --cl2: #090a18;
+    --cl3: #1d6494;
+    --cl4: #1a516f;
+    --cl5: #efad2d;
+    --cl6: #de6b17;
+    --cl7: #1d649422;
+    --cl8: #de6b1722;
+    --cl9: #fff;
+    --cl10: #0004;
+    --cl11: var(--cl7);
+    --cl12: #fff;
+    --cl13: #de6b17aa;
+    --cl14: #1d649422;
+    --cl15: #de6b1755;
+    
+    --filter: none;
+    --ajust1: 15px;
+    --ajust2: calc(var(--ajust1) + 0px);
+
+    --declic: 1s;
+    --equi: 30px;
+
+    /* === Palette étendue ITP (inspirée du logo) === */
+    --navy-deep: #0f3854;
+    --navy: #1a516f;
+    --blue: #1d6494;
+    --sky: #2ba3d6;
+    --gold: #efad2d;
+    --gold-light: #ffd166;
+    --orange: #de6b17;
+    --silver: #c7d2d9;
+
+    --grad-brand: linear-gradient(135deg, var(--navy-deep) 0%, var(--blue) 55%, var(--sky) 100%);
+    --grad-gold: linear-gradient(135deg, var(--gold-light), var(--gold) 55%, var(--orange));
+    --grad-silver: linear-gradient(135deg, #eef3f6, var(--silver));
+
+    --shadow-soft: 0 15px 40px -12px rgba(10, 40, 60, 0.35);
+    --shadow-card: 0 8px 24px rgba(10, 40, 60, 0.12);
+    --shadow-btn: 0 6px 16px rgba(222, 107, 23, 0.35);
+
+    --radius-lg: 22px;
+    --radius-md: 14px;
+    --radius-sm: 9px;
+
+    --ffh: "Poppins", var(--ff1);
+    --ffb: "Inter", var(--ff1);
+}
+
+:root.dark{
+    --cl1: #090a18;
+    --cl2: #ffffff;
+    --cl4: #ffffff;
+    --cl7: #fff1;
+    --cl10: var(--cl7);
+    --cl11: #090a18ee;
+    --cl12: #1d649422;
+    --cl14: #090a1888;
+    /* --cl15: #fff5; */
+
+    --filter: invert();
+}

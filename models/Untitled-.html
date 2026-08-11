@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Notre Histoire ❤️</title>
+<style>
+body { margin:0; font-family: Arial; background:black; color:white; text-align:center; overflow-x:hidden; }
+.hidden { display:none; }
+.container { padding:20px; }
+button { padding:12px 25px; border:none; border-radius:25px; background:#ff4d6d; color:white; margin-top:20px; }
+img, video { width:90%; border-radius:15px; margin-top:15px; }
+.fade { animation: fadeIn 1.5s ease; }
+@keyframes fadeIn { from{opacity:0;} to{opacity:1;} }
+.heart { position:fixed; color:red; animation: fall 5s linear infinite; }
+@keyframes fall { 0%{top:-10%;} 100%{top:110%;} }
+</style>
+</head>
+<body>
+
+<!-- MUSIQUE -->
+<audio autoplay loop>
+  <!-- 👉 Remplace music.mp3 -->
+  <source src="music.mp3" type="audio/mp3">
+</audio>
+
+<!-- COEURS ANIMÉS -->
+<script>
+setInterval(()=>{
+  let heart = document.createElement('div');
+  heart.className='heart';
+  heart.innerHTML='❤️';
+  heart.style.left=Math.random()*100+'%';
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),5000);
+},500);
+</script>
+
+<!-- ETAPES -->
+<div id="step1" class="container fade">
+  <h2>❓ Où nous sommes-nous rencontrés ?</h2>
+  <button onclick="next('step2')">Répondre ❤️</button>
+</div>
+
+<div id="step2" class="container hidden fade">
+  <h2>📸 Souvenir</h2>
+  <img src="image1.jpg">
+  <p>Notre première rencontre 💕</p>
+  <button onclick="next('step3')">Continuer</button>
+</div>
+
+<div id="step3" class="container hidden fade">
+  <h2>💌 Petit message</h2>
+  <p>Depuis ce jour, tout a changé ❤️</p>
+  <button onclick="next('step4')">Suivant</button>
+</div>
+
+<!-- 2 -->
+<div id="step4" class="container hidden fade">
+  <h2>❓ Qui a dit "je t’aime" en premier ?</h2>
+  <button onclick="next('step5')">Répondre ❤️</button>
+</div>
+
+<div id="step5" class="container hidden fade">
+  <img src="image2.jpg">
+  <p>Un moment inoubliable 💖</p>
+  <button onclick="next('step6')">Continuer</button>
+</div>
+
+<div id="step6" class="container hidden fade">
+  <p>Chaque moment avec toi est magique ✨</p>
+  <button onclick="next('step7')">Suivant</button>
+</div>
+
+<!-- 3 -->
+<div id="step7" class="container hidden fade">
+  <h2>❓ Notre date spéciale ?</h2>
+  <button onclick="next('step8')">Répondre ❤️</button>
+</div>
+
+<div id="step8" class="container hidden fade">
+  <video controls>
+    <source src="video.mp4" type="video/mp4">
+  </video>
+  <p>Un souvenir précieux 🎥</p>
+  <button onclick="next('step9')">Continuer</button>
+</div>
+
+<div id="step9" class="container hidden fade">
+  <p>Je n’échangerais rien contre nous ❤️</p>
+  <button onclick="next('step10')">Suivant</button>
+</div>
+
+<!-- 4 -->
+<div id="step10" class="container hidden fade">
+  <h2>❓ Quel est notre plus beau moment ?</h2>
+  <button onclick="next('step11')">Répondre ❤️</button>
+</div>
+
+<div id="step11" class="container hidden fade">
+  <img src="image3.jpg">
+  <p>Encore un souvenir incroyable 💕</p>
+  <button onclick="next('gallery')">Voir la suite</button>
+</div>
+
+<!-- GALERIE -->
+<div id="gallery" class="container hidden fade">
+  <h2>📸 Nos souvenirs</h2>
+  <img src="image1.jpg">
+  <img src="image2.jpg">
+  <img src="image3.jpg">
+  <button onclick="next('final')">Voir ton message 🎁</button>
+</div>
+
+<!-- MESSAGE FINAL -->
+<div id="final" class="container hidden fade">
+  <h1>🎉 Joyeux Anniversaire Mon Amour ❤️</h1>
+  <p>
+    Aujourd’hui est un jour unique… mais toi tu es encore plus spécial 💖
+    Merci pour ton amour, ta présence, et tous ces moments merveilleux.
+    Je t’aime infiniment ❤️
+  </p>
+</div>
+
+<script>
+function next(id){
+  document.querySelectorAll('.container').forEach(el=>el.classList.add('hidden'));
+  document.getElementById(id).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>

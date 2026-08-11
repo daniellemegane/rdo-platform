@@ -1,0 +1,398 @@
+@import url("variables.css");
+
+#interfaces-gestion{
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: -1;
+    transition: 0.3s;
+}
+
+#interfaces-gestion>.interface-gestion{
+    font-family: var(--ff1);
+    color: var(--cl2);
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: var(--cl1);
+    transform: rotateY(180deg);
+    backface-visibility: hidden;
+    box-shadow: 0 2px 4px gray inset;
+    transition: 0.3s;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+}
+
+#interfaces-gestion>.interface-gestion>h3{
+    width: 100%;
+    text-align: center;
+    padding: 10px;
+    color: var(--cl4);
+    /* background: #fff5;
+    backdrop-filter: blur(10px); */
+}
+
+#interfaces-gestion>.interface-gestion>.containt{
+    flex: 1;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    overflow-y: auto;
+    padding-block: 20px;
+}
+
+#interfaces-gestion>#retour{
+    color: var(--cl2);
+    font-family: var(--ff1);
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    transform: translateX(-200%);
+    transition: 0.3s;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+}
+#interfaces-gestion>#retour:hover{
+    background: var(--cl7);
+    padding-block: 5px;
+    border-radius: 10px;
+}
+#interfaces-gestion>#retour>img{
+    width: 15px;
+    filter: var(--filter);
+}
+
+#btn-parametre:checked~ main>#interfaces-gestion>#retour{
+    color: var(--cl9);
+}
+#btn-parametre:checked~ main>#interfaces-gestion>#retour:hover{
+    background: var(--cl10);
+}
+#btn-parametre:checked~ main>#interfaces-gestion>#retour>img{
+    filter: invert();
+}
+
+
+/* interface profil */
+#interfaces-gestion>.profil>.containt>#avatar{
+    font-family: var(--ff2);
+    font-size: 100px;
+    color: white;
+    width: 150px;
+    height: 150px;
+    border-radius: 100%;
+    background: #000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: 1px solid var(--cl4);
+    box-shadow: 0 0 10px var(--cl4);
+}
+
+#interfaces-gestion>.profil>.containt>#btn-avatar{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 20px;
+}
+
+/* profil infos compte */
+#interfaces-gestion>.profil>.containt>fieldset{
+    padding-block: 20px;
+    width: 96%;
+    border-radius: 10px;
+}
+#interfaces-gestion>.profil>.containt>fieldset>legend{
+    font-family: var(--ff2);
+    font-size: 18px;
+    margin-left: 20px;
+    padding-inline: 5px;
+    font-weight: bold;
+    font-style: italic;
+}
+#interfaces-gestion>.profil>.containt>fieldset>form{
+    width: 100%;
+    min-width: 500px;
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 30px;
+    flex-wrap: wrap;
+
+}
+#interfaces-gestion>.profil>.containt>fieldset>form>.champ>:is(input, select){
+    border-radius: 10px;
+}
+#interfaces-gestion>.profil>.containt>fieldset>form>.champ>label{
+    top: initial;
+    bottom: 100%;
+    transform: translate(-50%, 0);
+    background: var(--cl3);
+    color: white;
+    padding: 2px 10px;
+    border-radius: 5px 5px 0 0;
+
+}
+#interfaces-gestion>.profil>.containt>fieldset>form>.btn{
+    justify-content: center;
+}
+
+/* profil numero de licence */
+#interfaces-gestion>.profil>.containt>#licence{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+#interfaces-gestion>.profil>.containt>#licence>p>span{
+    color: red;
+    text-decoration: underline;
+}
+#interfaces-gestion>.profil>.containt>#licence>#numero-licence{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+}
+#interfaces-gestion>.profil>.containt>#licence>#numero-licence>.seg{
+    position: relative;
+    width: 100px;
+    height: 50px;
+    border-radius: 20px;
+    border: 2px solid var(--cl4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cl6);
+    font-size: 20px;
+    font-weight: bold;
+}
+#interfaces-gestion>.profil>.containt>#licence>#numero-licence>.seg::before{
+    position: absolute;
+    content: "-";
+    font-size: 30px;
+    font-weight: bold;
+    left: calc(100% + 10px);
+    transform: translateX(-50%);
+    color: var(--cl4);
+}
+#interfaces-gestion>.profil>.containt>#licence>#numero-licence>.seg:last-child:before{
+    display: none;
+}
+
+#interfaces-gestion>.profil>.containt>#licence>#decompte{
+    font-size: 40px;
+    color: red;
+}
+
+
+/* interface dashboard */
+
+
+
+/* interface parametre */
+#interfaces-gestion>.parametre{
+    /* padding: 10px; */
+    min-width: 300px;
+    width: 80%;
+    max-width: 500px;
+    height: 400px;
+    border-radius: 30px;
+    top: 15%;
+    box-shadow: 0 0 10px black;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    overflow: hidden;
+}
+#interfaces-gestion>.parametre>nav{
+    color: var(--cl4);
+    width: 100%;
+    padding: 5px;
+    box-shadow: 0 0 4px gray;
+    border-radius: 30px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+#interfaces-gestion>.parametre>nav>label{
+    position: relative;
+    padding: 15px 10px;
+    transition: 0.3s;
+    cursor: pointer;
+    border-radius: 30px;
+}
+#interfaces-gestion>.parametre>nav>label:hover{
+    background: var(--cl7);
+}
+#interfaces-gestion>.parametre>nav>label::after{
+    position: absolute;
+    content: "";
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: var(--cl6);
+    border-radius: 30px;
+    transform-origin: 0 100%;
+    transform: scaleY(0);
+    transition: 0.3s;
+    z-index: -1;
+}
+
+#interfaces-gestion>.parametre>div{
+    width: 400%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    transition: 0.3s;
+    overflow: hidden;
+}
+#interfaces-gestion>.parametre>div>.opt-parametre{
+    position: relative;
+    width: 100%;
+    height: 100%;
+    padding: 15px;
+    /* background: #000;
+    border-right: 1px solid white; */
+}
+
+#interfaces-gestion>.parametre>div>.opt-parametre>div{
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    border-bottom: 1px solid gray;
+}
+#interfaces-gestion>.parametre>div>.opt-parametre>div>label{
+    width: 100%;
+    padding-block: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 10px;
+    cursor: pointer;
+}
+#interfaces-gestion>.parametre>div>.opt-parametre>div img{
+    width: 20px;
+}
+#interfaces-gestion>.parametre>div>.themes>div img{
+    filter: var(--filter);
+}
+
+
+#btn-themes:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(1){
+    color: white;
+}
+#btn-themes:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(1)::after{
+    transform: scaleY(1);
+}
+
+#btn-langues:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(2){
+    color: white;
+}
+#btn-langues:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(2)::after{
+    transform: scaleY(1);
+}
+#btn-langues:checked~ #interfaces-gestion>.parametre>div{
+    transform: translateX(calc(-1 * 100% / 4));
+}
+
+#btn-apropos:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(3){
+    color: white;
+}
+#btn-apropos:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(3)::after{
+    transform: scaleY(1);
+}
+#btn-apropos:checked~ #interfaces-gestion>.parametre>div{
+    transform: translateX(calc(-2 * 100% / 4));
+}
+
+#btn-poconf:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(4){
+    color: white;
+}
+#btn-poconf:checked~ #interfaces-gestion>.parametre>nav>label:nth-child(4)::after{
+    transform: scaleY(1);
+}
+#btn-poconf:checked~ #interfaces-gestion>.parametre>div{
+    transform: translateX(calc(-3 * 100% / 4));
+}
+
+
+/* interface admin */
+
+
+
+/* Gestion des boutons de controle des options */
+#btn-profil:checked~ main>#interfaces-gestion>.profil{
+    transform: rotateY(0);
+}
+#btn-profil:checked~ header>#apropos-compte>#infos-compte>label:nth-child(1){
+    background: var(--cl3);
+    color: var(--cl1);
+}
+#btn-profil:checked~ header>#apropos-compte>#infos-compte>label:nth-child(1) img{
+    filter: invert();
+}
+
+#btn-dashboard:checked~ main>#interfaces-gestion>.dashboard{
+    transform: rotateY(0);
+}
+#btn-dashboard:checked~ header>#apropos-compte>#infos-compte>label:nth-child(2){
+    background: var(--cl3);
+    color: var(--cl1);
+}
+#btn-dashboard:checked~ header>#apropos-compte>#infos-compte>label:nth-child(2) img{
+    filter: invert();
+}
+
+#btn-parametre:checked~ main>#interfaces-gestion{
+    background: #0005;
+    backdrop-filter: blur(10px);
+}
+#btn-parametre:checked~ main>#interfaces-gestion>.parametre{
+    transform: rotateY(0);
+}
+#btn-parametre:checked~ header>#apropos-compte>#infos-compte>label:nth-child(3){
+    background: var(--cl3);
+    color: var(--cl1);
+}
+#btn-parametre:checked~ header>#apropos-compte>#infos-compte>label:nth-child(3) img{
+    filter: invert();
+}
+
+#btn-admin:checked~ main>#interfaces-gestion>.admin{
+    transform: rotateY(0);
+}
+#btn-admin:checked~ header>#apropos-compte>#infos-compte>label:nth-child(4){
+    background: var(--cl3);
+    color: var(--cl1);
+}
+#btn-admin:checked~ header>#apropos-compte>#infos-compte>label:nth-child(4) img{
+    filter: invert();
+}
+
+
+:is(#btn-profil, #btn-dashboard, #btn-parametre, #btn-admin):checked~ main>#interfaces-gestion{
+    z-index: 1;
+}
+
+:is(#btn-profil, #btn-dashboard, #btn-parametre, #btn-admin):checked~ main>#interfaces-gestion>#retour{
+    transform: translateX(0);
+}

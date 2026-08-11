@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joyeux Anniversaire ❤️</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(to right, #ff9a9e, #fad0c4);
+  color: #333;
+  text-align: center;
+}
+
+.container {
+  padding: 20px;
+}
+
+.hidden {
+  display: none;
+}
+
+button {
+  padding: 10px 20px;
+  margin: 10px;
+  border: none;
+  border-radius: 20px;
+  background-color: #ff6b81;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+input {
+  padding: 10px;
+  border-radius: 10px;
+  border: 1px solid #ccc;
+}
+
+.card {
+  background: white;
+  margin: 15px;
+  padding: 15px;
+  border-radius: 15px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+img {
+  width: 100%;
+  border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<!-- ÉCRAN VERROUILLÉ -->
+<div id="lockScreen" class="container">
+  <h2>🔐 Entre la date spéciale</h2>
+  <p>Indice : notre rencontre ❤️</p>
+  <input type="password" id="password" placeholder="JJ/MM/AAAA">
+  <br><br>
+  <button onclick="checkPassword()">Déverrouiller</button>
+  <p id="error" style="color:red;"></p>
+</div>
+
+<!-- CONTENU PRINCIPAL -->
+<div id="mainApp" class="hidden container">
+  <h1>Bienvenue dans notre histoire ❤️</h1>
+
+  <button onclick="showSection('souvenirs')">📸 Nos souvenirs</button>
+  <button onclick="showSection('dates')">📅 Nos dates</button>
+  <button onclick="showSection('message')">💌 Message</button>
+
+  <!-- SOUVENIRS -->
+  <div id="souvenirs" class="hidden">
+    <div class="card">
+      <img src="https://via.placeholder.com/300">
+      <p>Notre première sortie ❤️</p>
+    </div>
+    <div class="card">
+      <img src="https://via.placeholder.com/300">
+      <p>Un moment inoubliable 💕</p>
+    </div>
+  </div>
+
+  <!-- DATES IMPORTANTES -->
+  <div id="dates" class="hidden">
+    <div class="card">❤️ 20 Octobre 2022 – Notre rencontre</div>
+    <div class="card">🎉 Premier rendez-vous</div>
+    <div class="card">💕 Premier je t'aime</div>
+  </div>
+
+  <!-- MESSAGE -->
+  <div id="message" class="hidden">
+    <div class="card">
+      <h2>Joyeux anniversaire mon amour 🎉❤️</h2>
+      <p>
+        Aujourd’hui est un jour spécial, parce que c’est le jour où la personne la plus incroyable est née 💖
+        Merci d’être dans ma vie, merci pour tout l’amour que tu me donnes.
+        Je t’aime énormément ❤️
+      </p>
+    </div>
+  </div>
+</div>
+
+<script>
+function checkPassword() {
+  const password = document.getElementById('password').value;
+  if(password === "20/10/2022") {
+    document.getElementById('lockScreen').classList.add('hidden');
+    document.getElementById('mainApp').classList.remove('hidden');
+  } else {
+    document.getElementById('error').innerText = "Mauvaise date 😏";
+  }
+}
+
+function showSection(section) {
+  document.getElementById('souvenirs').classList.add('hidden');
+  document.getElementById('dates').classList.add('hidden');
+  document.getElementById('message').classList.add('hidden');
+
+  document.getElementById(section).classList.remove('hidden');
+}
+</script>
+
+</body>
+</html>

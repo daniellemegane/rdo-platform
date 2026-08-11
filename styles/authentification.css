@@ -1,0 +1,546 @@
+@import url("variables.css");
+
+*{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body{
+    width: 100%;
+    height: 100vh;
+    background: var(--cl1);
+    font-family: var(--ffb);
+}
+
+#interface-authentification{
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: fadeInApp 0.6s ease both;
+}
+
+@keyframes fadeInApp{
+    from{ opacity: 0; }
+    to{ opacity: 1; }
+}
+
+/* ============================================= */
+/* Frame de gauche                                */
+/* ============================================= */
+#interface-authentification>.left{
+    --hauteur: 68px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    flex: 1;
+    height: 100vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+    background:
+        radial-gradient(circle at 15% 10%, rgba(43, 163, 214, 0.10), transparent 40%),
+        radial-gradient(circle at 85% 90%, rgba(239, 173, 45, 0.10), transparent 45%),
+        var(--cl1);
+}
+
+#interface-authentification>.left>#bg{
+    position: absolute;
+    bottom: 0;
+    width: 100%;
+    opacity: 0.5;
+}
+
+/* ============================================= */
+/* Header (bandeau de marque)                     */
+/* ============================================= */
+#interface-authentification>.left>header{
+    position: sticky;
+    top: 0;
+    padding-inline: 25px;
+    color: #fff;
+    width: 100%;
+    height: var(--hauteur);
+    background: var(--grad-brand);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-radius: 0 0 18px 18px;
+    box-shadow: var(--shadow-soft);
+    z-index: 5;
+}
+#interface-authentification>.left>header>img{
+    height: 38px;
+    margin: 0;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.35));
+    transition: transform 0.4s ease;
+}
+#interface-authentification>.left>header:hover>img{
+    transform: scale(1.04) rotate(-2deg);
+}
+#interface-authentification>.left>header>h3{
+    position: relative;
+    font-family: var(--ffh);
+    font-weight: 600;
+    font-style: normal;
+    letter-spacing: 0.5px;
+    font-size: 15px;
+}
+#interface-authentification>.left>header>h3::before{
+    position: absolute;
+    content: "Inscription";
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    white-space: nowrap;
+}
+
+/* MEF du basculement entre les formulaires */
+#interface-authentification>.left>header>label{
+    position: relative;
+    width: 150px;
+    font-family: var(--ffb);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 6px 15px;
+    cursor: pointer;
+}
+#interface-authentification>.left>header>label::before{
+    position: absolute;
+    content: "J'ai déjà un compte";
+    top: 50%;
+    right: 0;
+    width: 100%;
+    transform: translate(0, -50%);
+    padding: 8px 14px;
+    border-radius: 30px;
+    text-align: center;
+    color: #fff;
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.55);
+    backdrop-filter: blur(4px);
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.3s ease;
+}
+#interface-authentification>.left>header>label:hover::before{
+    background: rgba(255,255,255,0.92);
+    color: var(--navy-deep);
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+#btn-toggle-form:checked~ #interface-authentification>.left>header>h3::before{
+    content: "Connexion";
+}
+
+#btn-toggle-form:checked~ #interface-authentification>.left>header>label::before{
+    content: "Créer un compte";
+}
+
+#btn-toggle-form:checked~ #interface-authentification>.left>.register{
+    transform: translateX(150vw);
+}
+#btn-toggle-form:checked~ #interface-authentification>.left>.login{
+    transform: translateX(0);
+}
+
+/* ============================================= */
+/* Carte formulaire (glass card)                  */
+/* ============================================= */
+#interface-authentification>.left>.authentification{
+    position: absolute;
+    top: calc(var(--hauteur) + 25px);
+    font-family: var(--ffb);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 22px;
+    padding: 40px 45px 45px;
+    margin-inline: 25px;
+    transition: transform 0.45s cubic-bezier(.22,.9,.32,1.15);
+    width: min(420px, calc(100% - 50px));
+    background: var(--cl1);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-card);
+    border: 1px solid rgba(29, 100, 148, 0.08);
+}
+#interface-authentification>.left>.authentification::before{
+    content: "";
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 5px;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    background: var(--grad-gold);
+}
+
+.login{
+    transform: translateX(-150vw);
+}
+
+/* Titre décoratif au-dessus du formulaire */
+#interface-authentification>.left>.authentification::after{
+    content: "Bienvenue sur RdO Platform";
+    order: -1;
+    font-family: var(--ffh);
+    font-weight: 700;
+    font-size: 19px;
+    color: var(--navy-deep);
+    text-align: center;
+    margin-bottom: 4px;
+}
+
+/* ============================================= */
+/* Champs de formulaire                           */
+/* ============================================= */
+#interface-authentification .champ{
+    width: 100%;
+    max-width: 320px;
+}
+#interface-authentification .champ>.ico-champ{
+    background: var(--grad-brand);
+    border-radius: 50%;
+    width: 34px;
+    height: 34px;
+    top: 50%;
+    transform: translateY(-50%);
+    right: calc(100% + 8px);
+    box-shadow: 0 4px 10px rgba(29,100,148,0.35);
+    transition: transform 0.3s ease;
+}
+#interface-authentification .champ>.ico-champ>img{
+    width: 16px;
+}
+#interface-authentification .champ:focus-within>.ico-champ{
+    transform: translateY(-50%) scale(1.12) rotate(-6deg);
+    background: var(--grad-gold);
+    box-shadow: 0 4px 12px rgba(222,107,23,0.4);
+}
+
+#interface-authentification .champ>:is(input, select){
+    width: 100%;
+    border: 1.5px solid #dfe6ea;
+    border-radius: var(--radius-sm);
+    padding: 13px 14px;
+    text-align: left;
+    font-family: var(--ffb);
+    font-size: 14px;
+    color: var(--cl2);
+    background: #fafcfd;
+    transition: all 0.25s ease;
+}
+#interface-authentification .champ>:is(input, select):focus{
+    border-color: var(--sky);
+    box-shadow: 0 0 0 4px rgba(43,163,214,0.14);
+    background: #fff;
+    outline: none;
+}
+#interface-authentification .champ>:is(input, select):valid{
+    border-color: #3aa96a;
+}
+
+#interface-authentification .champ>label{
+    left: 10px;
+    top: 0;
+    transform: translateY(-50%);
+    padding: 0 6px;
+    background: var(--cl1);
+    color: var(--sky);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 0.3px;
+    pointer-events: none;
+}
+#interface-authentification .champ>:is(input, select):valid~label{
+    color: #3aa96a;
+}
+
+#interface-authentification .champ>.etat-champ{
+    right: -34px;
+    width: 30px;
+}
+
+/* ============================================= */
+/* Boutons                                        */
+/* ============================================= */
+#interface-authentification .btn{
+    width: 100%;
+    max-width: 320px;
+    margin-top: 6px;
+}
+#interface-authentification .classic-btn{
+    flex: 1;
+    padding: 13px 18px;
+    border-radius: var(--radius-sm);
+    font-family: var(--ffh);
+    font-weight: 600;
+    font-size: 13px;
+    letter-spacing: 0.3px;
+    border: none;
+    box-shadow: none;
+    transition: all 0.25s ease;
+}
+#interface-authentification input[type="submit"].classic-btn{
+    background: var(--grad-gold);
+    color: #fff;
+    box-shadow: var(--shadow-btn);
+}
+#interface-authentification input[type="submit"].classic-btn:hover{
+    transform: translateY(-3px);
+    box-shadow: 0 10px 22px rgba(222,107,23,0.45);
+}
+#interface-authentification input[type="reset"].classic-btn{
+    background: #eef2f4;
+    color: #5c6b73;
+}
+#interface-authentification input[type="reset"].classic-btn:hover{
+    background: #e2e8eb;
+    transform: translateY(-2px);
+}
+#interface-authentification .classic-btn:active{
+    transform: translateY(0) scale(0.97);
+    box-shadow: none;
+}
+
+/* ============================================= */
+/* Frame de droite (visuel + citation)            */
+/* ============================================= */
+#interface-authentification>.right{
+    flex: 1;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+#interface-authentification>.right>#img-authentif{
+    position: relative;
+    width: 100%;
+    flex: 1;
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    overflow: hidden;
+}
+#interface-authentification>.right>#img-authentif>#slider{
+    width: 300%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    animation: sliding 30s infinite;
+}
+#interface-authentification>.right>#img-authentif>#slider>.slide{
+    width: calc(100% / 3);
+    height: 100%;
+    object-fit: cover;
+    background: var(--navy-deep);
+    animation: kenburns 10s ease-in-out infinite alternate;
+    position: relative;
+}
+
+/* La 2e diapositive (bg-auth-2.png) est un PNG détouré/transparent, pas une
+   photo pleine page : on lui donne un fond de marque illustré au lieu du
+   à-plat bleu qui s'affichait derrière le sujet détouré. */
+#interface-authentification>.right>#img-authentif>#slider>.slide:nth-child(2){
+    object-fit: contain;
+    padding-top: 40px;
+    background:
+        radial-gradient(circle, rgba(255,255,255,0.16) 1.5px, transparent 1.5px) 0 0/26px 26px,
+        linear-gradient(140deg, var(--navy-deep) 0%, var(--blue) 50%, var(--sky) 100%);
+}
+@keyframes kenburns{
+    from{ transform: scale(1); }
+    to{ transform: scale(1.08); }
+}
+@keyframes sliding {
+    from,18%{
+        transform: translateX(0);
+    }
+    20%,38%{
+        transform: translateX(calc(-1 * 100% / 3));
+    }
+    40%,58%{
+        transform: translateX(calc(-2 * 100% / 3));
+    }
+    60%,79%{
+        transform: translateX(calc(-1 * 100% / 3))
+    }
+    81%,100%{
+        transform: translateX(0);
+    }
+}
+
+#interface-authentification>.right>#img-authentif>#citation{
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    top: 0;
+    left: 0;
+    background: linear-gradient(180deg, rgba(15,56,84,0.75) 0%, rgba(15,56,84,0.15) 35%, rgba(15,56,84,0.1) 65%, rgba(15,56,84,0.85) 100%);
+    color: #fff;
+    font-size: 30px;
+    text-align: center;
+    padding-top: 55px;
+    font-family: var(--ffh);
+    font-style: normal;
+    font-weight: 600;
+}
+#interface-authentification>.right>#img-authentif>#citation>span{
+    color: var(--gold-light);
+    font-size: 60px;
+    font-family: Georgia, serif;
+    position: absolute;
+    top: 8px;
+    left: 50%;
+    transform: translateX(-50%);
+    text-shadow: 0 4px 10px rgba(0,0,0,0.35);
+}
+#interface-authentification>.right>#img-authentif>#citation>p{
+    max-width: 480px;
+    margin: 0 auto;
+    text-shadow: 0 2px 10px rgba(0,0,0,0.4);
+    background: none;
+}
+
+/* petits badges décoratifs flottants sur le visuel */
+#interface-authentification>.right>#img-authentif::after{
+    content: "ZLECAf • Commerce Africain";
+    position: absolute;
+    bottom: 110px;
+    left: 50%;
+    transform: translateX(-50%);
+    color: #fff;
+    font-family: var(--ffb);
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 8px 18px;
+    border-radius: 30px;
+    background: rgba(255,255,255,0.12);
+    border: 1px solid rgba(255,255,255,0.35);
+    backdrop-filter: blur(6px);
+    z-index: 3;
+}
+
+/* ============================================= */
+/* Politique de confidentialité (tiroir)          */
+/* ============================================= */
+#interface-authentification>.right>#po-conf{
+    position: relative;
+    width: 100%;
+    height: 90px;
+    background: var(--grad-brand);
+    border-radius: 24px 24px 0 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    color: #fff;
+    padding: 28px 10px 20px 10px;
+    transition: 0.35s ease;
+    overflow: hidden;
+    box-shadow: 0 -10px 30px rgba(0,0,0,0.25);
+}
+#interface-authentification>.right>#po-conf>label{
+    font-family: var(--ffb);
+    font-weight: 600;
+    padding: 6px 22px;
+    border: 1px solid rgba(255,255,255,0.6);
+    background: rgba(255,255,255,0.08);
+    border-radius: 30px;
+    letter-spacing: 1px;
+    font-size: 12px;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: 0.3s;
+}
+#interface-authentification>.right>#po-conf>label:hover{
+    background: #fff;
+    color: var(--navy-deep);
+    font-weight: bold;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.25);
+}
+
+#interface-authentification>.right>#po-conf::after{
+    position: absolute;
+    content: "";
+    top: 10px;
+    width: 90px;
+    height: 4px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 20px;
+}
+
+/* Ennonce de la politique */
+#interface-authentification>.right>#po-conf>.contenu{
+    transform-origin: 0 0;
+    transform: scaleY(0);
+    font-family: var(--ffb);
+    font-size: 14px;
+    width: 100%;
+    height: 100%;
+    margin-top: 20px;
+    padding: 15px 20px;
+    overflow: auto;
+    transition: 0.3s;
+    background: var(--cl1);
+    color: var(--cl2);
+    border-radius: 18px;
+}
+
+#interface-authentification>.right>#po-conf>.contenu :is(p, h3, h4, h5, li, span){
+    text-align: justify;
+    line-height: 21px;
+    margin-bottom: 10px;
+}
+#interface-authentification>.right>#po-conf>.contenu :is(h3, h4){
+    text-align: center;
+    font-family: var(--ffh);
+}
+#interface-authentification>.right>#po-conf>.contenu :is(p, h5, li, span){
+    font-size: 14px;
+}
+
+#interface-authentification>.right>#po-conf>.contenu> :is(h3, h4){
+    color: var(--orange);
+}
+
+#interface-authentification>.right>#po-conf>.contenu #date-update{
+    color: var(--orange);
+    font-weight: bold;
+}
+
+#interface-authentification>.right>#po-conf ul{
+    padding-inline: 20px;
+}
+
+#btn-po-conf:checked~ #interface-authentification>.right>#po-conf{
+    height: 82%;
+}
+#btn-po-conf:checked~ #interface-authentification>.right>#po-conf>.contenu{
+    transform: scaleY(1);
+}
+
+/* Scrollbar élégante pour la carte et le tiroir */
+#interface-authentification .authentification::-webkit-scrollbar,
+#interface-authentification>.right>#po-conf>.contenu::-webkit-scrollbar{
+    width: 6px;
+}
+#interface-authentification .authentification::-webkit-scrollbar-thumb,
+#interface-authentification>.right>#po-conf>.contenu::-webkit-scrollbar-thumb{
+    background: var(--gold);
+    border-radius: 10px;
+}
+
+@media (max-width: 950px){
+    #interface-authentification>.right{
+        display: none;
+    }
+}

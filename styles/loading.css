@@ -1,0 +1,77 @@
+#loading{
+    font-family: var(--ff2);
+    background: var(--cl1);
+    width: 100%;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 20px;
+    position: absolute;
+    z-index: 10;
+    transition: 0.5s;
+}
+
+#loader{
+    position: relative;
+    transform-style: preserve-3d;
+    transform: 
+        perspective(1000px)
+        rotateX(-20deg)
+        translateY(-1000px);
+    animation: place 1s calc(var(--declic) - 0.9s) forwards, orbite 10s var(--declic) linear infinite;
+    
+}
+
+@keyframes place {
+    to{
+        transform: 
+            perspective(1000px) 
+            rotateX(-20deg)
+            translateY(var(--equi));
+    }
+}
+
+@keyframes orbite{
+    to{
+        transform: 
+            perspective(1000px) 
+            rotateX(-20deg)
+            translateY(var(--equi))
+            rotateY(-360deg);
+    }
+}
+
+#loader span{
+    font-weight: bold;
+    font-size: 60px;
+    position: absolute;
+    inset: 0 0 0 0;
+    width: auto;
+    height: auto;
+    text-align: center;
+    
+    transform: 
+        rotateY(calc((var(--pos) - 1) * 360deg / 13))
+        translateZ(150px);
+
+    color: var(--cl4);
+}
+
+#logo{
+    width: 300px;
+    z-index: -1;
+    overflow: hidden;
+
+    >img{
+        transform: translateY(200%);
+        animation: reveal var(--declic) forwards ease-out;
+    }
+}
+
+@keyframes reveal {
+    to{
+        transform: translateY(0);
+    }
+}

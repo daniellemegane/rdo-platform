@@ -1,0 +1,7 @@
+@import url("variables.css");
+
+@media (max-width: 950px){
+    #interface-authentification>.right{
+        display: none;
+    }
+}
